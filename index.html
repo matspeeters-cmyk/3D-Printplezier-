@@ -17,8 +17,13 @@
   --line:#e5e6e8;
 }
 
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
 
 body {
   margin:0;
@@ -27,7 +32,9 @@ body {
   font:15px/1.5 Arial,sans-serif;
 }
 
-button,input,select,textarea { font:inherit; }
+button,input,select,textarea {
+  font:inherit;
+}
 
 .topline {
   background:#080808;
@@ -80,21 +87,27 @@ button,input,select,textarea { font:inherit; }
   transition:background .2s ease;
 }
 
-.pill:hover { background:#393939; }
+.pill:hover {
+  background:#393939;
+}
 
 .youtube-button {
   background:#d92d35;
   border-color:#d92d35;
 }
 
-.youtube-button:hover { background:#b91f29; }
+.youtube-button:hover {
+  background:#b91f29;
+}
 
 .about-button {
   background:#00ae75;
   border-color:#00ae75;
 }
 
-.about-button:hover { background:#008f60; }
+.about-button:hover {
+  background:#008f60;
+}
 
 main {
   max-width:1200px;
@@ -190,19 +203,32 @@ main {
   box-shadow:0 10px 28px rgba(0,0,0,.09);
 }
 
-.product img,
-.placeholder {
-  width:100%;
-  height:280px;
-  object-fit:contain;
-  background:#e9ebed;
-}
+/* PRODUCTFOTO */
 
-.product img {
+.product-image {
+  position:relative;
+  width:100%;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#e9ebed;
+  border:0;
+  padding:0;
+  display:block;
   cursor:zoom-in;
 }
 
+.product-image img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+
 .placeholder {
+  width:100%;
+  aspect-ratio:3/4;
+  background:#e9ebed;
   display:grid;
   place-items:center;
   font-size:68px;
@@ -222,7 +248,7 @@ main {
 }
 
 .price {
-  font-size:19px;
+  font-size:20px;
   font-weight:bold;
   color:#009c69;
   margin-bottom:8px;
@@ -241,14 +267,20 @@ main {
   margin:0 0 10px;
 }
 
-.dimensions {
+/* MERK */
+
+.product-brand {
   font-size:13px;
   color:#354b40;
   background:#eff8f2;
   border:1px solid #d9eee0;
   border-radius:8px;
-  padding:9px 10px;
+  padding:10px 12px;
   margin:0 0 12px;
+}
+
+.product-brand strong {
+  color:#202124;
 }
 
 .product label {
@@ -454,6 +486,8 @@ footer a {
   color:#138b62;
 }
 
+/* Eigen ontwerpformulier */
+
 .design-section {
   background:white;
   border:1px solid var(--line);
@@ -534,6 +568,8 @@ footer a {
   display:block;
 }
 
+/* Toegevoegd aan winkelwagen */
+
 .added-popup {
   position:fixed;
   inset:0;
@@ -611,19 +647,28 @@ footer a {
   background:#e1e6ed;
 }
 
+/* Grote productfoto */
+
 #photoModal {
   z-index:25;
+}
+
+#photoModal .modal {
+  width:min(650px,100%);
 }
 
 #largePhoto {
   display:block;
   width:100%;
-  max-height:76vh;
+  max-height:75vh;
   object-fit:contain;
   border-radius:10px;
 }
 
+/* Mobiele apparaten */
+
 @media(max-width:760px) {
+
   .header {
     align-items:flex-start;
     flex-direction:column;
@@ -636,9 +681,11 @@ footer a {
   .grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
+
 }
 
 @media(max-width:520px) {
+
   main {
     padding:14px 13px 40px;
   }
@@ -683,7 +730,9 @@ footer a {
   .banner {
     padding:23px;
   }
+
 }
+
 </style>
 </head>
 
@@ -696,25 +745,40 @@ footer a {
 <header class="header">
 
   <div class="brand">
+
     <h1>3D Printplezier</h1>
-    <p>Mijn eigen 3D-geprinte producten, met plezier gemaakt!</p>
+
+    <p>
+      Mijn eigen 3D-geprinte producten, met plezier gemaakt!
+    </p>
+
   </div>
 
   <div class="header-actions">
 
-    <button class="pill about-button" type="button" onclick="openAbout()">
+    <button class="pill about-button"
+      type="button"
+      onclick="openAbout()">
+
       👋 Over ons
+
     </button>
 
     <a class="pill youtube-button"
-       href="https://www.youtube.com/@3dprintplezier"
-       target="_blank"
-       rel="noopener noreferrer">
+      href="https://www.youtube.com/@3dprintplezier"
+      target="_blank"
+      rel="noopener noreferrer">
+
       ▶️ Mijn YouTube
+
     </a>
 
-    <button class="pill" type="button" onclick="openCart()">
+    <button class="pill"
+      type="button"
+      onclick="openCart()">
+
       🛒 Winkelmand <span id="count">0</span>
+
     </button>
 
   </div>
@@ -724,8 +788,13 @@ footer a {
 <main>
 
   <section class="banner">
+
     <h2>📢 Ontdek mijn collectie!</h2>
-    <p>Leuke 3D-prints, zelf bedacht en met plezier gemaakt.</p>
+
+    <p>
+      Leuke 3D-prints, zelf bedacht en met plezier gemaakt.
+    </p>
+
   </section>
 
   <div class="filters">
@@ -736,8 +805,12 @@ footer a {
       placeholder="⌕ Zoek een 3D-print..."
       oninput="renderProducts()">
 
-    <select id="category" aria-label="Categorie" onchange="renderProducts()">
+    <select id="category"
+      aria-label="Categorie"
+      onchange="renderProducts()">
+
       <option value="">Alle categorieën</option>
+
     </select>
 
   </div>
@@ -745,7 +818,11 @@ footer a {
   <h2 class="section-title">Mijn collectie</h2>
 
   <section id="products">
-    <div class="empty">Producten laden...</div>
+
+    <div class="empty">
+      Producten laden...
+    </div>
+
   </section>
 
   <!-- Eigen ontwerpformulier -->
@@ -755,10 +832,12 @@ footer a {
     <h2>💡 Jouw eigen ontwerpidee</h2>
 
     <p class="design-intro">
+
       Heb je zelf een leuk idee voor een 3D-print?
-      Vul hieronder je gegevens in, voeg een foto toe
-      en geef de gewenste afmetingen door.
+      Vul hieronder je gegevens in,
+      voeg een foto toe en geef de gewenste afmetingen door.
       Dan kan ik bekijken of ik jouw idee kan maken!
+
     </p>
 
     <form class="design-form"
@@ -769,6 +848,7 @@ footer a {
       onsubmit="sendDesign(event)">
 
       <div>
+
         <label for="designName">Je naam *</label>
 
         <input id="designName"
@@ -776,9 +856,11 @@ footer a {
           type="text"
           placeholder="Vul je naam in"
           required>
+
       </div>
 
       <div>
+
         <label for="designEmail">Je e-mailadres</label>
 
         <input id="designEmail"
@@ -789,10 +871,14 @@ footer a {
         <small>
           Handig zodat ik contact met je kan opnemen.
         </small>
+
       </div>
 
       <div>
-        <label for="designPhoto">Foto van je ontwerpidee *</label>
+
+        <label for="designPhoto">
+          Foto van je ontwerpidee *
+        </label>
 
         <input id="designPhoto"
           name="foto_ontwerp"
@@ -808,15 +894,19 @@ footer a {
         <img id="designPreview"
           class="file-preview"
           alt="Voorbeeld van je gekozen foto">
+
       </div>
 
       <div>
 
-        <label>Gewenste afmetingen in centimeters *</label>
+        <label>
+          Gewenste afmetingen in centimeters *
+        </label>
 
         <div class="design-fields">
 
           <div>
+
             <label for="designLength">Lengte</label>
 
             <input id="designLength"
@@ -826,9 +916,11 @@ footer a {
               step="0.1"
               placeholder="Bijv. 10"
               required>
+
           </div>
 
           <div>
+
             <label for="designWidth">Breedte</label>
 
             <input id="designWidth"
@@ -838,9 +930,11 @@ footer a {
               step="0.1"
               placeholder="Bijv. 5"
               required>
+
           </div>
 
           <div>
+
             <label for="designHeight">Hoogte</label>
 
             <input id="designHeight"
@@ -850,6 +944,7 @@ footer a {
               step="0.1"
               placeholder="Bijv. 3"
               required>
+
           </div>
 
         </div>
@@ -898,7 +993,9 @@ footer a {
       <button class="primary design-submit"
         id="designButton"
         type="submit">
+
         Mijn ontwerpidee versturen
+
       </button>
 
     </form>
@@ -919,25 +1016,33 @@ footer a {
     <div class="contact-links">
 
       <a href="mailto:matspeeters@ziggo.nl">
+
         ✉️ matspeeters@ziggo.nl
+
       </a>
 
       <a href="https://www.youtube.com/@3dprintplezier"
         target="_blank"
         rel="noopener noreferrer">
+
         ▶️ Mijn YouTube-kanaal
+
       </a>
 
       <a href="#eigen-ontwerp">
+
         💡 Eigen ontwerpidee insturen
+
       </a>
 
     </div>
 
     <p class="note">
+
       Bestellen kan eenvoudig via je winkelmand.
       Je ontvangt een bevestiging per e-mail
       nadat je bestelling is verwerkt.
+
     </p>
 
   </section>
@@ -953,7 +1058,9 @@ footer a {
   Met plezier 3D-geprint door Mats Peeters • Vragen? Mail naar
 
   <a href="mailto:matspeeters@ziggo.nl">
+
     matspeeters@ziggo.nl
+
   </a>
 
   <br><br>
@@ -994,46 +1101,62 @@ footer a {
         type="button"
         onclick="closeAbout()"
         aria-label="Sluiten">
+
         ✕
+
       </button>
 
     </div>
 
     <div class="about-content">
 
-      <div class="about-emoji">🖨️✨</div>
+      <div class="about-emoji">
+        🖨️✨
+      </div>
 
       <h3>Hoi! Ik ben Mats Peeters.</h3>
 
       <p>
+
         Ik ben de maker achter
         <strong>3D Printplezier</strong>!
-        Ik vind het superleuk om zelf producten te bedenken,
-        te ontwerpen en met mijn 3D-printer te maken.
+        Ik vind het superleuk om zelf producten
+        te bedenken, te ontwerpen en met mijn
+        3D-printer te maken.
+
       </p>
 
       <p>
+
         Op mijn website vind je allerlei leuke
         3D-geprinte producten.
-        Alles draait om creativiteit, nieuwe ideeën
-        en natuurlijk plezier met 3D-printen!
+        Alles draait om creativiteit,
+        nieuwe ideeën en natuurlijk plezier
+        met 3D-printen!
+
       </p>
 
       <p>
+
         Heb jij zelf een leuk idee voor een product?
         Dan kun je dat via mijn website insturen.
         Ik kijk graag of ik jouw idee kan maken.
+
       </p>
 
       <p>
+
         Neem ook een kijkje op mijn YouTube-kanaal
         om meer van 3D Printplezier te ontdekken!
+
       </p>
 
       <p>
+
         <strong>
           Bedankt voor je bezoek en veel winkelplezier! 😃
         </strong>
+
       </p>
 
       <a class="pill youtube-button"
@@ -1080,7 +1203,9 @@ footer a {
         type="button"
         onclick="closeCart()"
         aria-label="Sluiten">
+
         ✕
+
       </button>
 
     </div>
@@ -1088,7 +1213,9 @@ footer a {
     <div id="cartItems"></div>
 
     <div class="total" id="total">
+
       Producttotaal: € 0,00
+
     </div>
 
     <h3>Bestelling aanvragen</h3>
@@ -1155,9 +1282,11 @@ footer a {
         value="Nieuwe bestelling - 3D Printplezier">
 
       <p class="note">
+
         Je bestelling wordt per e-mail naar
         3D Printplezier verstuurd.
         Verzendkosten worden apart afgestemd.
+
       </p>
 
       <p id="orderStatus"
@@ -1239,7 +1368,9 @@ footer a {
         type="button"
         onclick="closePhoto()"
         aria-label="Sluiten">
+
         ✕
+
       </button>
 
     </div>
@@ -1260,14 +1391,22 @@ footer a {
 const products = [
 
   {
-    id: 201,
-    name: 'Homewizard schermophanging',
-    category: 'Accessoires',
-    price: 10.00,
-    image: 'IMG_8458.jpeg',
-    desc: 'Zelfgemaakte 3D-geprinte wandhouder voor het HomeWizard-scherm. Alleen de schermophanging, het scherm zelf is niet inbegrepen.',
-    dimensions: 'Nog niet bekend',
-    colors: [
+
+    id:201,
+
+    name:'Homewizard schermophanging',
+
+    category:'Accessoires',
+
+    brand:'Homewizard',
+
+    price:10.00,
+
+    image:'./IMG_8458.jpeg',
+
+    desc:'Zelfgemaakte 3D-geprinte wandhouder voor het HomeWizard-scherm. Alleen de schermophanging, het scherm zelf is niet inbegrepen.',
+
+    colors:[
       'Zwart',
       'Wit',
       'Rood',
@@ -1278,6 +1417,7 @@ const products = [
       'Paars',
       'Roze'
     ]
+
   }
 
 ];
@@ -1287,8 +1427,15 @@ const products = [
 let cart = [];
 
 const colors = [
-  'Zwart','Wit','Rood','Blauw','Groen',
-  'Geel','Oranje','Paars','Roze'
+  'Zwart',
+  'Wit',
+  'Rood',
+  'Blauw',
+  'Groen',
+  'Geel',
+  'Oranje',
+  'Paars',
+  'Roze'
 ];
 
 const euro = n => new Intl.NumberFormat('nl-NL', {
@@ -1305,48 +1452,68 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
 }[c]));
 
 function openAbout() {
-  document.getElementById('aboutModal').classList.add('show');
+
+  document.getElementById('aboutModal')
+    .classList.add('show');
+
 }
 
 function closeAbout() {
-  document.getElementById('aboutModal').classList.remove('show');
+
+  document.getElementById('aboutModal')
+    .classList.remove('show');
+
 }
 
 function goToDesign() {
+
   closeAbout();
 
-  document.getElementById('eigen-ontwerp').scrollIntoView({
-    behavior:'smooth'
-  });
+  document.getElementById('eigen-ontwerp')
+    .scrollIntoView({
+      behavior:'smooth'
+    });
+
 }
 
 function openPhoto(id) {
 
-  const p = products.find(x => Number(x.id) === id);
+  const p = products.find(x =>
+    Number(x.id) === id
+  );
 
   if (!p || !p.image) return;
 
   document.getElementById('largePhoto').src = p.image;
 
+  document.getElementById('largePhoto').alt = p.name;
+
   document.getElementById('photoTitle').textContent = p.name;
 
-  document.getElementById('photoModal').classList.add('show');
+  document.getElementById('photoModal')
+    .classList.add('show');
 
 }
 
 function closePhoto() {
 
-  document.getElementById('photoModal').classList.remove('show');
+  document.getElementById('photoModal')
+    .classList.remove('show');
 
 }
 
 document.addEventListener('keydown', event => {
 
   if (event.key === 'Escape') {
+
     closeAbout();
+
     closeCart();
+
     closeAddedPopup();
+
     closePhoto();
+
   }
 
 });
@@ -1358,20 +1525,33 @@ function categoryName(category) {
   const key = original.toLowerCase();
 
   const names = {
+
     'kerst':'Kerst',
+
     'christmas':'Kerst',
+
     'gadget':'Gadgets',
+
     'gadgets':'Gadgets',
+
     'organizer':'Organizers',
+
     'organizers':'Organizers',
+
     'organiser':'Organizers',
+
     'organisers':'Organizers'
+
   };
 
   return names[key] || (
+
     original
+
       ? original.charAt(0).toUpperCase() + original.slice(1)
+
       : 'Overige producten'
+
   );
 
 }
@@ -1383,17 +1563,25 @@ function renderCategories() {
   const current = sel.value;
 
   const cats = [...new Set(
+
     products.map(p => categoryName(p.category))
+
   )].sort((a,b) => a.localeCompare(b,'nl'));
 
   sel.innerHTML =
+
     '<option value="">Alle categorieën</option>' +
+
     cats.map(c =>
+
       `<option value="${esc(c)}">${esc(c)}</option>`
+
     ).join('');
 
   if (cats.includes(current)) {
+
     sel.value = current;
+
   }
 
 }
@@ -1411,7 +1599,8 @@ function renderProducts() {
 
     (!cat || categoryName(p.category) === cat) &&
 
-    (`${p.name || ''} ${p.desc || ''} ${categoryName(p.category)}`)
+    (`${p.name || ''} ${p.desc || ''} ${p.brand || ''} ${categoryName(p.category)}`)
+
       .toLowerCase().includes(q)
 
   );
@@ -1419,11 +1608,16 @@ function renderProducts() {
   if (!list.length) {
 
     target.innerHTML =
+
       '<div class="empty">' +
+
       (products.length
+
         ? 'Geen producten gevonden. Probeer een andere zoekterm.'
-        : 'Er zijn momenteel geen producten beschikbaar.') +
-      '</div>';
+
+        : 'Er zijn momenteel geen producten beschikbaar.')
+
+      + '</div>';
 
     return;
 
@@ -1436,7 +1630,9 @@ function renderProducts() {
     const name = categoryName(p.category);
 
     if (!groups.has(name)) {
+
       groups.set(name, []);
+
     }
 
     groups.get(name).push(p);
@@ -1444,7 +1640,9 @@ function renderProducts() {
   });
 
   target.innerHTML = [...groups.keys()]
+
     .sort((a,b) => a.localeCompare(b,'nl'))
+
     .map(category => {
 
       const cards = groups.get(category).map(p => {
@@ -1455,18 +1653,31 @@ function renderProducts() {
 
         const visual = p.image
 
-          ? `<img
-                src="${esc(p.image)}"
-                alt="${esc(p.name)}"
-                loading="lazy"
-                onclick="openPhoto(${id})"
-                tabindex="0"
-                onkeydown="if(event.key==='Enter')openPhoto(${id})"
-              >`
+          ? `
 
-          : `<div class="placeholder">
-               ${esc(p.emoji || '🖨️')}
-             </div>`;
+              <button
+                class="product-image"
+                type="button"
+                aria-label="Vergroot productfoto"
+                onclick="openPhoto(${id})">
+
+                <img
+                  src="${esc(p.image)}"
+                  alt="${esc(p.name)}"
+                  loading="lazy"
+                >
+
+              </button>
+
+            `
+
+          : `
+
+              <div class="placeholder">
+                ${esc(p.emoji || '🖨️')}
+              </div>
+
+            `;
 
         return `
 
@@ -1490,19 +1701,24 @@ function renderProducts() {
                 🌱 3D-geprint product.
               </p>
 
-              <p class="dimensions">
-                📏 Afmetingen:
-                ${esc(p.dimensions || 'Nog niet bekend')}
+              <p class="product-brand">
+
+                Merk: <strong>${esc(p.brand || '3D Printplezier')}</strong>
+
               </p>
 
               <label for="color-${id}">
+
                 Kies kleur filament:
+
               </label>
 
               <select id="color-${id}">
 
                 ${productColors.map(c =>
+
                   `<option>${esc(c)}</option>`
+
                 ).join('')}
 
               </select>
@@ -1528,11 +1744,15 @@ function renderProducts() {
         <section class="category-section">
 
           <h2 class="category-heading">
+
             ${esc(category)}
+
           </h2>
 
           <div class="grid">
+
             ${cards}
+
           </div>
 
         </section>
@@ -1545,22 +1765,42 @@ function renderProducts() {
 
 function addToCart(id) {
 
-  const p = products.find(x => Number(x.id) === id);
+  const p = products.find(x =>
+    Number(x.id) === id
+  );
 
   if (!p) return;
 
   const colorSelect = document.getElementById('color-' + id);
 
-  const color = colorSelect ? colorSelect.value : 'Zwart';
+  const color = colorSelect
+
+    ? colorSelect.value
+
+    : 'Zwart';
 
   const found = cart.find(x =>
+
     Number(x.id) === id && x.color === color
+
   );
 
   if (found) {
+
     found.qty++;
+
   } else {
-    cart.push({...p, color, qty:1});
+
+    cart.push({
+
+      ...p,
+
+      color,
+
+      qty:1
+
+    });
+
   }
 
   updateCart();
@@ -1572,7 +1812,9 @@ function addToCart(id) {
 function cartTotal() {
 
   return cart.reduce((s,x) =>
-    s + (Number(x.price) || 0) * x.qty, 0
+
+    s + (Number(x.price) || 0) * x.qty,0
+
   );
 
 }
@@ -1580,6 +1822,7 @@ function cartTotal() {
 function updateCart() {
 
   document.getElementById('count').textContent =
+
     cart.reduce((s,x) => s + x.qty,0);
 
   document.getElementById('cartItems').innerHTML = cart.length
@@ -1593,8 +1836,11 @@ function updateCart() {
             <strong>${esc(x.name)}</strong>
 
             <small>
+
               ${esc(x.color)} •
+
               ${x.qty} × ${euro(x.price)}
+
             </small>
 
           </div>
@@ -1622,9 +1868,11 @@ function updateCart() {
     : '<p>Je winkelmand is nog leeg.</p>';
 
   document.getElementById('total').textContent =
+
     'Producttotaal: ' + euro(cartTotal());
 
   document.getElementById('orderButton').disabled =
+
     !cart.length;
 
 }
@@ -1641,25 +1889,29 @@ function openCart() {
 
   updateCart();
 
-  document.getElementById('cartModal').classList.add('show');
+  document.getElementById('cartModal')
+    .classList.add('show');
 
 }
 
 function closeCart() {
 
-  document.getElementById('cartModal').classList.remove('show');
+  document.getElementById('cartModal')
+    .classList.remove('show');
 
 }
 
 function showAddedPopup() {
 
-  document.getElementById('addedPopup').classList.add('show');
+  document.getElementById('addedPopup')
+    .classList.add('show');
 
 }
 
 function closeAddedPopup() {
 
-  document.getElementById('addedPopup').classList.remove('show');
+  document.getElementById('addedPopup')
+    .classList.remove('show');
 
 }
 
@@ -1716,7 +1968,9 @@ async function sendOrder(e) {
       body:new FormData(form),
 
       headers:{
+
         'Accept':'application/json'
+
       }
 
     });
@@ -1724,12 +1978,15 @@ async function sendOrder(e) {
     if (!response.ok) {
 
       throw new Error(
+
         'De bestelling kon niet worden verstuurd.'
+
       );
 
     }
 
     status.textContent =
+
       'Bedankt! Je bestelling is verstuurd. We nemen zo snel mogelijk contact met je op.';
 
     status.className = 'status success';
@@ -1743,6 +2000,7 @@ async function sendOrder(e) {
   } catch (error) {
 
     status.textContent =
+
       'Er ging iets mis bij het versturen. Probeer het opnieuw of mail ons rechtstreeks.';
 
     status.className = 'status error';
@@ -1754,6 +2012,7 @@ async function sendOrder(e) {
     button.disabled = !cart.length;
 
     button.textContent =
+
       'Bestelling per e-mail versturen';
 
   }
@@ -1819,6 +2078,7 @@ async function sendDesign(e) {
   if (!photo) {
 
     status.textContent =
+
       'Voeg eerst een foto van je ontwerpidee toe.';
 
     status.className = 'status error';
@@ -1830,6 +2090,7 @@ async function sendDesign(e) {
   if (photo.size > 25 * 1024 * 1024) {
 
     status.textContent =
+
       'De foto is te groot. Kies een afbeelding van maximaal 25 MB.';
 
     status.className = 'status error';
@@ -1855,7 +2116,9 @@ async function sendDesign(e) {
       body:new FormData(form),
 
       headers:{
+
         'Accept':'application/json'
+
       }
 
     });
@@ -1863,12 +2126,15 @@ async function sendDesign(e) {
     if (!response.ok) {
 
       throw new Error(
+
         'Het formulier kon niet worden verstuurd. Controleer of foto-upload bij je Formspree-abonnement beschikbaar is.'
+
       );
 
     }
 
     status.textContent =
+
       'Bedankt! Je ontwerpidee is verstuurd. Ik bekijk je idee en neem contact met je op.';
 
     status.className = 'status success';
@@ -1884,6 +2150,7 @@ async function sendDesign(e) {
   } catch (error) {
 
     status.textContent =
+
       error.message || 'Er ging iets mis. Probeer het opnieuw.';
 
     status.className = 'status error';
@@ -1894,7 +2161,9 @@ async function sendDesign(e) {
 
     button.disabled = false;
 
-    button.textContent = 'Mijn ontwerpidee versturen';
+    button.textContent =
+
+      'Mijn ontwerpidee versturen';
 
   }
 
