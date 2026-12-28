@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="nl">
 <head>
@@ -19,7 +18,6 @@
 }
 
 * { box-sizing:border-box; }
-
 html { scroll-behavior:smooth; }
 
 body {
@@ -184,12 +182,6 @@ main {
   box-shadow:0 4px 18px rgba(0,0,0,.035);
   display:flex;
   flex-direction:column;
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-
-.product:hover {
-  transform:translateY(-4px);
-  box-shadow:0 10px 28px rgba(0,0,0,.09);
 }
 
 .product img,
@@ -426,7 +418,6 @@ footer a { color:#8ce9bc; }
 .status.error { color:#c62828; }
 .status.success { color:#138b62; }
 
-/* Eigen ontwerpformulier */
 .design-section {
   background:white;
   border:1px solid var(--line);
@@ -503,7 +494,6 @@ footer a { color:#8ce9bc; }
 
 .file-preview.show { display:block; }
 
-/* Toegevoegd aan winkelwagen */
 .added-popup {
   position:fixed;
   inset:0;
@@ -583,28 +573,18 @@ footer a { color:#8ce9bc; }
 
 @media(max-width:520px) {
   main { padding:14px 13px 40px; }
-
   .grid { grid-template-columns:1fr; }
-
   .filters { flex-direction:column; }
-
   .filters select { width:100%; }
-
   .form-grid { grid-template-columns:1fr; }
-
   .form-grid textarea { grid-column:auto; }
-
   .design-fields { grid-template-columns:1fr; }
-
   .design-section { padding:17px; }
-
   .header-actions { width:100%; }
-
   .header-actions .pill {
     flex:1;
     text-align:center;
   }
-
   .banner { padding:23px; }
 }
 </style>
@@ -654,10 +634,9 @@ footer a { color:#8ce9bc; }
   <h2 class="section-title">Mijn collectie</h2>
 
   <section id="products">
-    <div class="empty">Producten laden…</div>
+    <div class="empty">Er zijn momenteel geen producten beschikbaar.</div>
   </section>
 
-  <!-- Eigen ontwerpidee insturen -->
   <section class="design-section" id="eigen-ontwerp">
     <h2>💡 Jouw eigen ontwerpidee</h2>
 
@@ -697,20 +676,17 @@ footer a { color:#8ce9bc; }
 
       <div>
         <label>Gewenste afmetingen in centimeters *</label>
-
         <div class="design-fields">
           <div>
             <label for="designLength">Lengte</label>
             <input id="designLength" name="lengte_cm" type="number"
               min="0.1" step="0.1" placeholder="Bijv. 10" required>
           </div>
-
           <div>
             <label for="designWidth">Breedte</label>
             <input id="designWidth" name="breedte_cm" type="number"
               min="0.1" step="0.1" placeholder="Bijv. 5" required>
           </div>
-
           <div>
             <label for="designHeight">Hoogte</label>
             <input id="designHeight" name="hoogte_cm" type="number"
@@ -743,17 +719,11 @@ footer a { color:#8ce9bc; }
 
   <section class="info-section" id="contact">
     <h2>Contact</h2>
-
     <p>Heb je een vraag of wil je iets bestellen? Neem gerust contact met mij op.</p>
 
     <div class="contact-links">
       <a href="mailto:matspeeters@ziggo.nl">✉️ matspeeters@ziggo.nl</a>
-
-      <a href="https://www.youtube.com/@3dprintplezier"
-         target="_blank" rel="noopener noreferrer">
-        ▶️ Mijn YouTube-kanaal
-      </a>
-
+      <a href="https://www.youtube.com/@3dprintplezier" target="_blank" rel="noopener noreferrer">▶️ Mijn YouTube-kanaal</a>
       <a href="#eigen-ontwerp">💡 Eigen ontwerpidee insturen</a>
     </div>
 
@@ -767,33 +737,21 @@ footer a { color:#8ce9bc; }
   <strong>3D Printplezier</strong><br>
   Met plezier 3D-geprint door Mats Peeters • Vragen? Mail naar
   <a href="mailto:matspeeters@ziggo.nl">matspeeters@ziggo.nl</a>
-
   <br><br>
-
-  <a href="https://www.youtube.com/@3dprintplezier"
-     target="_blank" rel="noopener noreferrer">
-    ▶️ Bekijk mijn YouTube-kanaal
-  </a>
-
+  <a href="https://www.youtube.com/@3dprintplezier" target="_blank" rel="noopener noreferrer">▶️ Bekijk mijn YouTube-kanaal</a>
   <br><br>
   Verzendkosten vanaf € 3,95. Prijzen en beschikbaarheid kunnen wijzigen.
 </footer>
 
-<!-- Over ons pop-up -->
-<div class="modal-backdrop" id="aboutModal"
-  onclick="if(event.target===this)closeAbout()">
-
+<div class="modal-backdrop" id="aboutModal" onclick="if(event.target===this)closeAbout()">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
     <div class="modal-head">
       <h2 id="aboutTitle">👋 Over 3D Printplezier</h2>
-
-      <button class="close" type="button"
-        onclick="closeAbout()" aria-label="Sluiten">✕</button>
+      <button class="close" type="button" onclick="closeAbout()" aria-label="Sluiten">✕</button>
     </div>
 
     <div class="about-content">
       <div class="about-emoji">🖨️✨</div>
-
       <h3>Hoi! Ik ben Mats Peeters.</h3>
 
       <p>
@@ -820,9 +778,7 @@ footer a { color:#8ce9bc; }
 
       <p><strong>Bedankt voor je bezoek en veel winkelplezier! 😃</strong></p>
 
-      <a class="pill youtube-button"
-         href="https://www.youtube.com/@3dprintplezier"
-         target="_blank" rel="noopener noreferrer">
+      <a class="pill youtube-button" href="https://www.youtube.com/@3dprintplezier" target="_blank" rel="noopener noreferrer">
         ▶️ Bekijk mijn YouTube-kanaal
       </a>
 
@@ -835,40 +791,25 @@ footer a { color:#8ce9bc; }
   </div>
 </div>
 
-<!-- Winkelwagen -->
-<div class="modal-backdrop" id="cartModal"
-  onclick="if(event.target===this)closeCart()">
-
+<div class="modal-backdrop" id="cartModal" onclick="if(event.target===this)closeCart()">
   <div class="modal">
     <div class="modal-head">
       <h2>Jouw winkelmand</h2>
-
-      <button class="close" type="button"
-        onclick="closeCart()" aria-label="Sluiten">✕</button>
+      <button class="close" type="button" onclick="closeCart()" aria-label="Sluiten">✕</button>
     </div>
 
     <div id="cartItems"></div>
-
     <div class="total" id="total">Producttotaal: € 0,00</div>
 
     <h3>Bestelling aanvragen</h3>
 
-    <form id="orderForm"
-      action="https://formspree.io/f/xqpqyrlv"
-      method="POST"
-      onsubmit="sendOrder(event)">
-
+    <form id="orderForm" action="https://formspree.io/f/xqpqyrlv" method="POST" onsubmit="sendOrder(event)">
       <div class="form-grid">
         <input name="naam" id="customerName" placeholder="Naam" autocomplete="name" required>
-
         <input name="email" id="customerEmail" type="email" placeholder="E-mailadres" autocomplete="email" required>
-
         <input name="telefoon" id="customerPhone" type="tel" placeholder="Telefoonnummer (optioneel)" autocomplete="tel">
-
         <input name="adres" id="customerAddress" placeholder="Straat en huisnummer" autocomplete="street-address" required>
-
         <input name="postcode_plaats" id="customerPostal" placeholder="Postcode en woonplaats" autocomplete="postal-code" required>
-
         <textarea name="opmerking" id="customerNote" placeholder="Opmerking of gewenste bezorging"></textarea>
       </div>
 
@@ -877,7 +818,6 @@ footer a { color:#8ce9bc; }
       <input type="hidden" name="_subject" value="Nieuwe bestelling - 3D Printplezier">
 
       <p class="note">Je bestelling wordt per e-mail naar 3D Printplezier verstuurd.</p>
-
       <p id="orderStatus" class="status" role="status" aria-live="polite"></p>
 
       <button class="primary" id="orderButton" type="submit">
@@ -887,25 +827,15 @@ footer a { color:#8ce9bc; }
   </div>
 </div>
 
-<!-- Toegevoegd aan winkelwagen -->
-<div class="added-popup" id="addedPopup"
-  onclick="if(event.target===this)closeAddedPopup()">
-
+<div class="added-popup" id="addedPopup" onclick="if(event.target===this)closeAddedPopup()">
   <div class="added-box">
     <div class="added-icon">✓</div>
-
     <h2>Toegevoegd aan je winkelwagen!</h2>
-
     <p>Het product staat nu in je winkelmandje.</p>
 
     <div class="added-actions">
-      <button class="primary" type="button" onclick="viewCart()">
-        🛒 Winkelwagen bekijken
-      </button>
-
-      <button class="continue-button" type="button" onclick="closeAddedPopup()">
-        Verder winkelen
-      </button>
+      <button class="primary" type="button" onclick="viewCart()">🛒 Winkelwagen bekijken</button>
+      <button class="continue-button" type="button" onclick="closeAddedPopup()">Verder winkelen</button>
     </div>
   </div>
 </div>
@@ -915,24 +845,6 @@ footer a { color:#8ce9bc; }
 
 let products = [];
 let cart = [];
-
-const estimatedDimensions = {
-  101:'12 × 8 × 3 cm',
-  102:'10 × 10 × 12 cm',
-  103:'12 × 12 × 14 cm',
-  104:'15 × 10 × 5 cm',
-  105:'9 × 4 × 3 cm',
-  106:'7 × 7 × 1 cm',
-  107:'5 × 5 × 1 cm',
-  108:'8 × 4 × 4 cm',
-  109:'15 × 5 × 3 cm',
-  110:'8 × 7 × 9 cm',
-  111:'16 × 8 × 5 cm',
-  112:'12 × 12 × 12 cm',
-  113:'15 × 15 × 3 cm',
-  114:'5 × 5 × 5 cm',
-  115:'18 × 12 × 15 cm'
-};
 
 const colors = [
   'Zwart','Wit','Rood','Blauw','Groen',
@@ -1021,7 +933,7 @@ function renderProducts() {
   );
 
   if (!list.length) {
-    target.innerHTML = '<div class="empty">Geen producten gevonden. Probeer een andere zoekterm.</div>';
+    target.innerHTML = '<div class="empty">Er zijn momenteel geen producten beschikbaar.</div>';
     return;
   }
 
@@ -1043,30 +955,19 @@ function renderProducts() {
           ? `<img src="${esc(p.image)}" alt="${esc(p.name || '3D-print')}" loading="lazy">`
           : `<div class="placeholder">${esc(p.emoji || '🖨️')}</div>`;
 
-        const dimensions =
-          estimatedDimensions[id] || p.dimensions || 'Nog niet bekend';
-
         return `
           <article class="product">
             ${visual}
-
             <div class="product-body">
               <h3>${esc(p.name || '3D-geprint product')}</h3>
-
               <div class="price">${euro(p.price)}</div>
-
               <p class="desc">${esc(p.desc || '')}</p>
-
               <p class="eco">🌱 3D-geprint product.</p>
-
-              <p class="dimensions">📏 Geschatte afmetingen: ${esc(dimensions)}</p>
-
+              <p class="dimensions">📏 Geschatte afmetingen: ${esc(p.dimensions || 'Nog niet bekend')}</p>
               <label for="color-${id}">Kies kleur filament:</label>
-
               <select id="color-${id}">
                 ${colors.map(c => `<option>${c}</option>`).join('')}
               </select>
-
               <button class="add" type="button" onclick="addToCart(${id})">
                 In winkelmand
               </button>
@@ -1111,10 +1012,8 @@ function updateCart() {
             <strong>${esc(x.name)}</strong>
             <small>${esc(x.color)} • ${x.qty} × ${euro(x.price)}</small>
           </div>
-
           <div>
             ${euro(Number(x.price) * x.qty)}<br>
-
             <button class="remove" type="button" onclick="removeItem(${i})">
               Verwijderen
             </button>
@@ -1214,7 +1113,6 @@ async function sendOrder(e) {
   }
 }
 
-/* Voorbeeld van de gekozen ontwerpafbeelding tonen. */
 function previewDesignPhoto(event) {
   const file = event.target.files[0];
   const preview = document.getElementById('designPreview');
@@ -1243,7 +1141,6 @@ function previewDesignPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-/* Eigen ontwerpidee naar Formspree versturen. */
 async function sendDesign(e) {
   e.preventDefault();
 
@@ -1285,7 +1182,6 @@ async function sendDesign(e) {
     status.className = 'status success';
 
     form.reset();
-
     document.getElementById('designPreview').removeAttribute('src');
     document.getElementById('designPreview').classList.remove('show');
 
@@ -1301,38 +1197,11 @@ async function sendDesign(e) {
   }
 }
 
-async function loadProducts() {
-  const target = document.getElementById('products');
-
-  try {
-    const response = await fetch('./data/products.json?v=4', {
-      cache:'no-store'
-    });
-
-    if (!response.ok) {
-      throw new Error('HTTP ' + response.status);
-    }
-
-    const data = await response.json();
-    products = Array.isArray(data) ? data : data.products;
-
-    if (!Array.isArray(products)) {
-      throw new Error('Het JSON-bestand bevat geen productlijst.');
-    }
-
-    renderCategories();
-    renderProducts();
-
-  } catch (error) {
-    console.error('Producten laden mislukt:', error);
-
-    target.innerHTML = `
-      <div class="empty">
-        De producten konden niet worden geladen.<br>
-        Controleer data/products.json.<br>
-        Fout: ${esc(error.message)}
-      </div>`;
-  }
+/* Producten zijn bewust leeg. Alle winkel- en formulierfuncties blijven behouden. */
+function loadProducts() {
+  products = [];
+  renderCategories();
+  renderProducts();
 }
 
 updateCart();
