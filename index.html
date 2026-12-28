@@ -153,6 +153,8 @@ main {
   color:#d0d5d5;
 }
 
+/* ZOEKFUNCTIE */
+
 .filters {
   display:flex;
   gap:12px;
@@ -200,7 +202,7 @@ main {
   color:#202124;
 }
 
-/* SPECIALE HALLOWEEN CATEGORIE */
+/* HALLOWEEN */
 
 .halloween-heading {
   background:linear-gradient(120deg,#24180e,#382515);
@@ -212,6 +214,21 @@ main {
   font-size:25px;
   margin-bottom:20px;
 }
+
+/* SLEUTELHANGERS */
+
+.keychains-heading {
+  background:linear-gradient(120deg,#171717,#163d30);
+  color:#fff;
+  padding:18px 22px;
+  border-radius:10px;
+  border:1px solid #00ae75;
+  border-bottom:3px solid #00ae75;
+  font-size:25px;
+  margin-bottom:20px;
+}
+
+/* PRODUCTKAARTEN */
 
 .grid {
   display:grid;
@@ -234,8 +251,6 @@ main {
   transform:translateY(-4px);
   box-shadow:0 10px 28px rgba(0,0,0,.09);
 }
-
-/* PRODUCTFOTO'S */
 
 .product-image {
   position:relative;
@@ -356,6 +371,8 @@ main {
   text-align:center;
   color:var(--muted);
 }
+
+/* CONTACT */
 
 .info-section {
   background:white;
@@ -1468,6 +1485,8 @@ footer a {
 
 const products = [
 
+  /* ACCESSOIRES */
+
   {
 
     id:201,
@@ -1526,7 +1545,7 @@ const products = [
 
   },
 
-  /* HALLOWEEN PRODUCTEN */
+  /* HALLOWEEN */
 
   {
 
@@ -1581,6 +1600,88 @@ const products = [
     image:'./spook-pompoen.jpg',
 
     desc:'Een leuke 3D-geprinte Halloween-sleutelhanger met een spook dat een oranje pompoen vasthoudt.',
+
+    colors:[
+      'Zoals op de foto'
+    ]
+
+  },
+
+  /* NIEUWE SLEUTELHANGERS */
+
+  {
+
+    id:206,
+
+    name:'Suzuki sleutelhanger',
+
+    category:'Sleutelhangers',
+
+    price:2.50,
+
+    image:'./suzuki.jpg',
+
+    desc:'Een leuke 3D-geprinte Suzuki sleutelhanger met een zwarte achtergrond en witte letters.',
+
+    colors:[
+      'Zoals op de foto'
+    ]
+
+  },
+
+  {
+
+    id:207,
+
+    name:'Audi sleutelhanger',
+
+    category:'Sleutelhangers',
+
+    price:2.50,
+
+    image:'./audi.jpg',
+
+    desc:'Een 3D-geprinte Audi sleutelhanger met witte ringen, oranje letters en een zwarte achtergrond.',
+
+    colors:[
+      'Zoals op de foto'
+    ]
+
+  },
+
+  {
+
+    id:208,
+
+    name:'Skoda sleutelhanger',
+
+    category:'Sleutelhangers',
+
+    price:2.50,
+
+    image:'./skoda.jpg',
+
+    desc:'Een 3D-geprinte Skoda sleutelhanger in zwart en wit met een groen detail. Leuk voor aan je autosleutels.',
+
+    colors:[
+      'Zoals op de foto'
+    ]
+
+  },
+
+  {
+
+    id:209,
+
+    name:'Telstar sleutelhanger',
+
+    category:'Sleutelhangers',
+
+    price:2.50,
+
+    image:'./telstar.jpg',
+
+    desc:'Een kleurrijke 3D-geprinte Telstar sleutelhanger. Leuk voor supporters van Telstar!',
 
     colors:[
       'Zoals op de foto'
@@ -1699,6 +1800,10 @@ function categoryName(category) {
     'christmas':'Kerst',
 
     'halloween':'Halloween',
+
+    'sleutelhangers':'Sleutelhangers',
+
+    'sleutelhanger':'Sleutelhangers',
 
     'gadget':'Gadgets',
 
@@ -1927,15 +2032,32 @@ function renderProducts() {
 
       }).join('');
 
-      const halloween = category === 'Halloween';
+      let headingClass = '';
+      let headingText = category;
+
+      if (category === 'Halloween') {
+
+        headingClass = 'halloween-heading';
+
+        headingText = '🎃 Halloween';
+
+      }
+
+      if (category === 'Sleutelhangers') {
+
+        headingClass = 'keychains-heading';
+
+        headingText = '🔑 Sleutelhangers';
+
+      }
 
       return `
 
         <section class="category-section">
 
-          <h2 class="category-heading ${halloween ? 'halloween-heading' : ''}">
+          <h2 class="category-heading ${headingClass}">
 
-            ${halloween ? '🎃 Halloween' : esc(category)}
+            ${esc(headingText)}
 
           </h2>
 
@@ -2001,7 +2123,7 @@ function addToCart(id) {
 
 function productDefaultColor(p) {
 
-  return p.colors?.[0] || 'Zwart';
+  return p.colors?.[0] || 'Zoals op de foto';
 
 }
 
