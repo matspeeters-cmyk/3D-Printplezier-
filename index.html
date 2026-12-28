@@ -36,12 +36,31 @@ button,input,select,textarea {
   font:inherit;
 }
 
+/* NIEUWE BEDRIJFSBANNER */
+
+.company-banner {
+  width:100%;
+  margin:0;
+  padding:0;
+  background:#080808;
+  overflow:hidden;
+}
+
+.company-banner img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  margin:0;
+}
+
 .topline {
   background:#080808;
   color:#e7edf7;
   text-align:center;
   padding:9px 12px;
   font-size:12px;
+  border-top:2px solid #00ae75;
 }
 
 .header {
@@ -360,6 +379,8 @@ footer a {
   color:#8ce9bc;
 }
 
+/* POP-UPS */
+
 .modal-backdrop {
   position:fixed;
   inset:0;
@@ -415,6 +436,8 @@ footer a {
   font-size:42px;
   margin:8px 0;
 }
+
+/* WINKELWAGEN */
 
 .cart-row {
   display:flex;
@@ -665,7 +688,7 @@ footer a {
   border-radius:10px;
 }
 
-/* MOBIELE APPARATEN */
+/* TABLET */
 
 @media(max-width:760px) {
 
@@ -683,6 +706,8 @@ footer a {
   }
 
 }
+
+/* TELEFOON */
 
 @media(max-width:520px) {
 
@@ -731,6 +756,11 @@ footer a {
     padding:23px;
   }
 
+  .company-banner img {
+    width:100%;
+    height:auto;
+  }
+
 }
 
 </style>
@@ -738,8 +768,24 @@ footer a {
 
 <body>
 
+<!-- NIEUWE BEDRIJFSBANNER HELEMAAL BOVENAAN -->
+
+<div class="company-banner">
+
+  <img src="./banner.jpeg"
+    alt="3D Printplezier - Printen, ontwerpen, creatie en plezier"
+    width="828"
+    height="297"
+    fetchpriority="high">
+
+</div>
+
+<!-- VERZENDKOSTEN -->
+
 <div class="topline">
+
   📦 Verzending vanaf € 3,95
+
 </div>
 
 <header class="header">
@@ -792,7 +838,9 @@ footer a {
     <h2>📢 Ontdek mijn collectie!</h2>
 
     <p>
+
       Leuke 3D-prints, zelf bedacht en met plezier gemaakt.
+
     </p>
 
   </section>
@@ -820,7 +868,9 @@ footer a {
   <section id="products">
 
     <div class="empty">
+
       Producten laden...
+
     </div>
 
   </section>
@@ -869,7 +919,9 @@ footer a {
           placeholder="Vul je e-mailadres in">
 
         <small>
+
           Handig zodat ik contact met je kan opnemen.
+
         </small>
 
       </div>
