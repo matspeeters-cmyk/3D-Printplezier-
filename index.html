@@ -36,7 +36,7 @@ button,input,select,textarea {
   font:inherit;
 }
 
-/* NIEUWE BEDRIJFSBANNER */
+/* BEDRIJFSBANNER */
 
 .company-banner {
   width:100%;
@@ -198,6 +198,19 @@ main {
   padding:0 0 9px;
   border-bottom:2px solid #00ae75;
   color:#202124;
+}
+
+/* SPECIALE HALLOWEEN CATEGORIE */
+
+.halloween-heading {
+  background:linear-gradient(120deg,#24180e,#382515);
+  color:#ff9c32;
+  padding:18px 22px;
+  border-radius:10px;
+  border:1px solid #e58224;
+  border-bottom:3px solid #ff8c26;
+  font-size:25px;
+  margin-bottom:20px;
 }
 
 .grid {
@@ -756,11 +769,6 @@ footer a {
     padding:23px;
   }
 
-  .company-banner img {
-    width:100%;
-    height:auto;
-  }
-
 }
 
 </style>
@@ -768,7 +776,7 @@ footer a {
 
 <body>
 
-<!-- NIEUWE BEDRIJFSBANNER HELEMAAL BOVENAAN -->
+<!-- BEDRIJFSBANNER -->
 
 <div class="company-banner">
 
@@ -779,8 +787,6 @@ footer a {
     fetchpriority="high">
 
 </div>
-
-<!-- VERZENDKOSTEN -->
 
 <div class="topline">
 
@@ -1518,6 +1524,68 @@ const products = [
       'Roze'
     ]
 
+  },
+
+  /* HALLOWEEN PRODUCTEN */
+
+  {
+
+    id:203,
+
+    name:'Pompoen sleutelhanger',
+
+    category:'Halloween',
+
+    price:2.50,
+
+    image:'./pompoen.jpg',
+
+    desc:'Een leuke 3D-geprinte Halloween-pompoen met een grappig gezicht en vrolijke kleuren.',
+
+    colors:[
+      'Zoals op de foto'
+    ]
+
+  },
+
+  {
+
+    id:204,
+
+    name:'Cute spook sleutelhanger',
+
+    category:'Halloween',
+
+    price:2.50,
+
+    image:'./cute-spook.jpg',
+
+    desc:'Een schattige 3D-geprinte spook sleutelhanger. Leuk voor aan je sleutels of tas!',
+
+    colors:[
+      'Zoals op de foto'
+    ]
+
+  },
+
+  {
+
+    id:205,
+
+    name:'Spook met pompoen sleutelhanger',
+
+    category:'Halloween',
+
+    price:2.50,
+
+    image:'./spook-pompoen.jpg',
+
+    desc:'Een leuke 3D-geprinte Halloween-sleutelhanger met een spook dat een oranje pompoen vasthoudt.',
+
+    colors:[
+      'Zoals op de foto'
+    ]
+
   }
 
 ];
@@ -1629,6 +1697,8 @@ function categoryName(category) {
     'kerst':'Kerst',
 
     'christmas':'Kerst',
+
+    'halloween':'Halloween',
 
     'gadget':'Gadgets',
 
@@ -1857,13 +1927,15 @@ function renderProducts() {
 
       }).join('');
 
+      const halloween = category === 'Halloween';
+
       return `
 
         <section class="category-section">
 
-          <h2 class="category-heading">
+          <h2 class="category-heading ${halloween ? 'halloween-heading' : ''}">
 
-            ${esc(category)}
+            ${halloween ? '🎃 Halloween' : esc(category)}
 
           </h2>
 
