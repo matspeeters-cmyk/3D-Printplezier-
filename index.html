@@ -203,7 +203,7 @@ main {
   box-shadow:0 10px 28px rgba(0,0,0,.09);
 }
 
-/* PRODUCTFOTO */
+/* PRODUCTFOTO'S */
 
 .product-image {
   position:relative;
@@ -266,8 +266,6 @@ main {
   color:#26956c;
   margin:0 0 10px;
 }
-
-/* MERK */
 
 .product-brand {
   font-size:13px;
@@ -486,7 +484,7 @@ footer a {
   color:#138b62;
 }
 
-/* Eigen ontwerpformulier */
+/* EIGEN ONTWERPFORMULIER */
 
 .design-section {
   background:white;
@@ -568,7 +566,7 @@ footer a {
   display:block;
 }
 
-/* Toegevoegd aan winkelwagen */
+/* TOEGEVOEGD AAN WINKELWAGEN */
 
 .added-popup {
   position:fixed;
@@ -596,6 +594,7 @@ footer a {
 }
 
 @keyframes popupAppear {
+
   from {
     opacity:0;
     transform:scale(.94);
@@ -605,6 +604,7 @@ footer a {
     opacity:1;
     transform:scale(1);
   }
+
 }
 
 .added-icon {
@@ -647,7 +647,7 @@ footer a {
   background:#e1e6ed;
 }
 
-/* Grote productfoto */
+/* GROTE PRODUCTFOTO */
 
 #photoModal {
   z-index:25;
@@ -665,7 +665,7 @@ footer a {
   border-radius:10px;
 }
 
-/* Mobiele apparaten */
+/* MOBIELE APPARATEN */
 
 @media(max-width:760px) {
 
@@ -825,7 +825,7 @@ footer a {
 
   </section>
 
-  <!-- Eigen ontwerpformulier -->
+  <!-- EIGEN ONTWERPFORMULIER -->
 
   <section class="design-section" id="eigen-ontwerp">
 
@@ -877,7 +877,9 @@ footer a {
       <div>
 
         <label for="designPhoto">
+
           Foto van je ontwerpidee *
+
         </label>
 
         <input id="designPhoto"
@@ -888,7 +890,9 @@ footer a {
           onchange="previewDesignPhoto(event)">
 
         <small>
+
           Upload een afbeelding in JPG, PNG of WEBP-formaat.
+
         </small>
 
         <img id="designPreview"
@@ -900,7 +904,9 @@ footer a {
       <div>
 
         <label>
+
           Gewenste afmetingen in centimeters *
+
         </label>
 
         <div class="design-fields">
@@ -954,7 +960,9 @@ footer a {
       <div>
 
         <label for="designPrice">
+
           Eventuele gewenste prijs (optioneel)
+
         </label>
 
         <input id="designPrice"
@@ -965,8 +973,10 @@ footer a {
           placeholder="Bijv. 10,00">
 
         <small>
+
           Dit is een richtprijs.
           Ik laat je weten wat het ontwerp daadwerkelijk kost.
+
         </small>
 
       </div>
@@ -974,7 +984,9 @@ footer a {
       <div>
 
         <label for="designDescription">
+
           Extra uitleg (optioneel)
+
         </label>
 
         <textarea id="designDescription"
@@ -1002,15 +1014,17 @@ footer a {
 
   </section>
 
-  <!-- Contact -->
+  <!-- CONTACT -->
 
   <section class="info-section" id="contact">
 
     <h2>Contact</h2>
 
     <p>
+
       Heb je een vraag of wil je iets bestellen?
       Neem gerust contact met mij op.
+
     </p>
 
     <div class="contact-links">
@@ -1080,7 +1094,7 @@ footer a {
 
 </footer>
 
-<!-- Over ons pop-up -->
+<!-- OVER ONS -->
 
 <div class="modal-backdrop"
   id="aboutModal"
@@ -1094,7 +1108,9 @@ footer a {
     <div class="modal-head">
 
       <h2 id="aboutTitle">
+
         👋 Over 3D Printplezier
+
       </h2>
 
       <button class="close"
@@ -1111,7 +1127,9 @@ footer a {
     <div class="about-content">
 
       <div class="about-emoji">
+
         🖨️✨
+
       </div>
 
       <h3>Hoi! Ik ben Mats Peeters.</h3>
@@ -1154,7 +1172,9 @@ footer a {
       <p>
 
         <strong>
+
           Bedankt voor je bezoek en veel winkelplezier! 😃
+
         </strong>
 
       </p>
@@ -1184,7 +1204,7 @@ footer a {
 
 </div>
 
-<!-- Winkelwagen -->
+<!-- WINKELWAGEN -->
 
 <div class="modal-backdrop"
   id="cartModal"
@@ -1308,7 +1328,7 @@ footer a {
 
 </div>
 
-<!-- Toegevoegd aan winkelwagen -->
+<!-- TOEGEVOEGD AAN WINKELWAGEN -->
 
 <div class="added-popup"
   id="addedPopup"
@@ -1349,7 +1369,7 @@ footer a {
 
 </div>
 
-<!-- Productfoto vergroten -->
+<!-- PRODUCTFOTO VERGROTEN -->
 
 <div class="modal-backdrop"
   id="photoModal"
@@ -1409,6 +1429,34 @@ const products = [
     colors:[
       'Zwart',
       'Wit',
+      'Rood',
+      'Blauw',
+      'Groen',
+      'Geel',
+      'Oranje',
+      'Paars',
+      'Roze'
+    ]
+
+  },
+
+  {
+
+    id:202,
+
+    name:'P1 splitter',
+
+    category:'Accessoires',
+
+    price:5.00,
+
+    image:'./p1-splitter.jpg',
+
+    desc:'Zelfgemaakte 3D-geprinte houder voor een P1 splitter. Hiermee hang je de splitter netjes op. Alleen de houder, de splitter zelf is niet inbegrepen.',
+
+    colors:[
+      'Wit',
+      'Zwart',
       'Rood',
       'Blauw',
       'Groen',
@@ -1674,10 +1722,26 @@ function renderProducts() {
           : `
 
               <div class="placeholder">
+
                 ${esc(p.emoji || '🖨️')}
+
               </div>
 
             `;
+
+        const brandHTML = p.brand
+
+          ? `
+
+              <p class="product-brand">
+
+                Merk: <strong>${esc(p.brand)}</strong>
+
+              </p>
+
+            `
+
+          : '';
 
         return `
 
@@ -1690,22 +1754,24 @@ function renderProducts() {
               <h3>${esc(p.name)}</h3>
 
               <div class="price">
+
                 ${euro(p.price)}
+
               </div>
 
               <p class="desc">
+
                 ${esc(p.desc || '')}
+
               </p>
 
               <p class="eco">
+
                 🌱 3D-geprint product.
-              </p>
-
-              <p class="product-brand">
-
-                Merk: <strong>${esc(p.brand || '3D Printplezier')}</strong>
 
               </p>
+
+              ${brandHTML}
 
               <label for="color-${id}">
 
@@ -1777,7 +1843,7 @@ function addToCart(id) {
 
     ? colorSelect.value
 
-    : 'Zwart';
+    : productDefaultColor(p);
 
   const found = cart.find(x =>
 
@@ -1806,6 +1872,12 @@ function addToCart(id) {
   updateCart();
 
   showAddedPopup();
+
+}
+
+function productDefaultColor(p) {
+
+  return p.colors?.[0] || 'Zwart';
 
 }
 
