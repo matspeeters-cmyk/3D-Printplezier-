@@ -184,6 +184,8 @@ main {
   color:#202124;
 }
 
+/* HALLOWEEN */
+
 .halloween-heading {
   background:linear-gradient(120deg,#24180e,#382515);
   color:#ff9c32;
@@ -195,6 +197,8 @@ main {
   margin-bottom:20px;
 }
 
+/* SLEUTELHANGERS */
+
 .keychains-heading {
   background:linear-gradient(120deg,#171717,#163d30);
   color:#fff;
@@ -202,6 +206,19 @@ main {
   border-radius:10px;
   border:1px solid #00ae75;
   border-bottom:3px solid #00ae75;
+  font-size:25px;
+  margin-bottom:20px;
+}
+
+/* VOETBAL LOGO'S GROOT */
+
+.football-heading {
+  background:linear-gradient(120deg,#102a16,#247e3c);
+  color:#fff;
+  padding:18px 22px;
+  border-radius:10px;
+  border:1px solid #259b48;
+  border-bottom:3px solid #54d879;
   font-size:25px;
   margin-bottom:20px;
 }
@@ -256,10 +273,16 @@ main {
   background:#e9ebed;
   display:grid;
   place-items:center;
-  color:#74777d;
   text-align:center;
   padding:20px;
+  color:#74777d;
   font-size:16px;
+}
+
+.placeholder-icon {
+  font-size:60px;
+  display:block;
+  margin-bottom:10px;
 }
 
 .product-body {
@@ -485,6 +508,8 @@ footer a { color:#8ce9bc; }
 .status.error { color:#c62828; }
 .status.success { color:#138b62; }
 
+/* EIGEN ONTWERPFORMULIER */
+
 .design-section {
   background:white;
   border:1px solid var(--line);
@@ -558,6 +583,8 @@ footer a { color:#8ce9bc; }
 }
 
 .file-preview.show { display:block; }
+
+/* WINKELWAGEN POP-UP */
 
 .added-popup {
   position:fixed;
@@ -634,6 +661,8 @@ footer a { color:#8ce9bc; }
   object-fit:contain;
   border-radius:10px;
 }
+
+/* TABLET EN TELEFOON */
 
 @media(max-width:760px) {
   .header {
@@ -734,9 +763,7 @@ footer a { color:#8ce9bc; }
     <select id="category"
       aria-label="Categorie"
       onchange="renderProducts()">
-
       <option value="">Alle categorieën</option>
-
     </select>
 
   </div>
@@ -767,6 +794,7 @@ footer a { color:#8ce9bc; }
 
       <div>
         <label for="designName">Je naam *</label>
+
         <input id="designName"
           name="naam_ontwerp"
           type="text"
@@ -776,6 +804,7 @@ footer a { color:#8ce9bc; }
 
       <div>
         <label for="designEmail">Je e-mailadres</label>
+
         <input id="designEmail"
           name="email_ontwerp"
           type="email"
@@ -809,6 +838,7 @@ footer a { color:#8ce9bc; }
 
           <div>
             <label for="designLength">Lengte</label>
+
             <input id="designLength"
               name="lengte_cm"
               type="number"
@@ -820,6 +850,7 @@ footer a { color:#8ce9bc; }
 
           <div>
             <label for="designWidth">Breedte</label>
+
             <input id="designWidth"
               name="breedte_cm"
               type="number"
@@ -831,6 +862,7 @@ footer a { color:#8ce9bc; }
 
           <div>
             <label for="designHeight">Hoogte</label>
+
             <input id="designHeight"
               name="hoogte_cm"
               type="number"
@@ -885,6 +917,7 @@ footer a { color:#8ce9bc; }
   <section class="info-section" id="contact">
 
     <h2>Contact</h2>
+
     <p>Heb je een vraag of wil je iets bestellen? Neem gerust contact met mij op.</p>
 
     <div class="contact-links">
@@ -1163,6 +1196,8 @@ const colors = [
 
 const products = [
 
+  /* ACCESSOIRES */
+
   {
     id:201,
     name:'Homewizard schermophanging',
@@ -1294,9 +1329,77 @@ const products = [
     ],
     desc:'Een kleurrijke 3D-geprinte Telstar sleutelhanger. Leuk voor supporters van Telstar!',
     colors:['Zoals op de foto']
+  },
+
+  /* NIEUW: VOETBAL LOGO'S GROOT */
+
+  {
+    id:210,
+    name:'Telstar logo groot',
+    category:"Voetbal logo's groot",
+    price:4.00,
+    images:[
+      'telstar-groot.jpg',
+      'telstar-groot.JPG',
+      'telstar-groot.jpeg',
+      'telstar-groot.png'
+    ],
+    desc:'Een groot 3D-geprint Telstar logo. Leuk als decoratie voor supporters.',
+    colors:['Clubkleuren'],
+    emoji:'⚽'
+  },
+
+  {
+    id:211,
+    name:'De Graafschap logo groot',
+    category:"Voetbal logo's groot",
+    price:4.00,
+    images:[
+      'graafschap-groot.jpg',
+      'graafschap-groot.JPG',
+      'graafschap-groot.jpeg',
+      'graafschap-groot.png'
+    ],
+    desc:'Een groot 3D-geprint logo van De Graafschap, leuk als decoratie.',
+    colors:['Clubkleuren'],
+    emoji:'⚽'
+  },
+
+  {
+    id:212,
+    name:'Stormvogels logo groot',
+    category:"Voetbal logo's groot",
+    price:4.00,
+    images:[
+      'stormvogels-groot.jpg',
+      'stormvogels-groot.JPG',
+      'stormvogels-groot.jpeg',
+      'stormvogels-groot.png'
+    ],
+    desc:'Een groot 3D-geprint Stormvogels logo voor liefhebbers van de voetbalclub.',
+    colors:['Clubkleuren'],
+    emoji:'⚽'
+  },
+
+  {
+    id:213,
+    name:'V.S.V. logo groot',
+    category:"Voetbal logo's groot",
+    price:4.00,
+    images:[
+      'vsv-groot.jpg',
+      'vsv-groot.JPG',
+      'vsv-groot.jpeg',
+      'vsv-groot.png'
+    ],
+    desc:'Een groot 3D-geprint V.S.V. logo, leuk als decoratie voor supporters.',
+    colors:['Clubkleuren'],
+    emoji:'⚽'
   }
 
 ];
+
+/* EINDE PRODUCTEN */
 
 let cart = [];
 
@@ -1319,7 +1422,7 @@ function imagePath(name) {
   return './' + encodeURIComponent(name);
 }
 
-/* AUTOMATISCH JUISTE PRODUCTFOTO ZOEKEN */
+/* PRODUCTFOTO'S AUTOMATISCH LADEN */
 
 function nextPhoto(img,id) {
 
@@ -1338,8 +1441,18 @@ function nextPhoto(img,id) {
 
     const parent = img.parentElement;
 
-    parent.outerHTML =
-      '<div class="placeholder">Productfoto niet gevonden</div>';
+    parent.outerHTML = `
+
+      <div class="placeholder">
+        <div>
+          <span class="placeholder-icon">
+            ${esc(p.emoji || '📷')}
+          </span>
+          Productfoto volgt
+        </div>
+      </div>
+
+    `;
 
   }
 
@@ -1360,10 +1473,13 @@ function closeAbout() {
 }
 
 function goToDesign() {
+
   closeAbout();
+
   document.getElementById('eigen-ontwerp').scrollIntoView({
     behavior:'smooth'
   });
+
 }
 
 /* FOTO VERGROTEN */
@@ -1467,6 +1583,7 @@ function renderProducts() {
         const id = Number(p.id);
 
         const visual = `
+
           <button class="product-image"
             type="button"
             aria-label="Vergroot productfoto"
@@ -1479,7 +1596,9 @@ function renderProducts() {
               loading="lazy"
               onerror="nextPhoto(this,${id})"
               onload="rememberPhoto(this,${id})">
+
           </button>
+
         `;
 
         const brandHTML = p.brand
@@ -1509,7 +1628,7 @@ function renderProducts() {
               ${brandHTML}
 
               <label for="color-${id}">
-                Kies kleur filament:
+                Kies kleur:
               </label>
 
               <select id="color-${id}">
@@ -1547,6 +1666,11 @@ function renderProducts() {
       if (category === 'Sleutelhangers') {
         headingClass = 'keychains-heading';
         headingText = '🔑 Sleutelhangers';
+      }
+
+      if (category === "Voetbal logo's groot") {
+        headingClass = 'football-heading';
+        headingText = "⚽ Voetbal logo's groot";
       }
 
       return `
@@ -1614,11 +1738,13 @@ function updateCart() {
         <div class="cart-row">
 
           <div>
+
             <strong>${esc(x.name)}</strong>
 
             <small>
               ${esc(x.color)} • ${x.qty} × ${euro(x.price)}
             </small>
+
           </div>
 
           <div>
@@ -1629,7 +1755,9 @@ function updateCart() {
 
             <button class="remove" type="button"
               onclick="removeItem(${i})">
+
               Verwijderen
+
             </button>
 
           </div>
